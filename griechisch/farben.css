@@ -1,0 +1,5 @@
+/* Griechisch: Ägäisblau, Kalkweiß, Terrakotta */
+:root{--bg:light-dark(#fff,#0c1a2b);--ink:light-dark(#0c2340,#f0f6ff);--soft:light-dark(#4d6480,#a9bfd8);--line:light-dark(#d3e0ee,#27405c);
+--red:light-dark(#0b5cad,#0d56a0);--deep:light-dark(#08427e,#083a6e);--foot:#08427e;--footdeep:#062f5a;--card:light-dark(#fff,#142840);--hint:light-dark(#ffe9d6,#46301f);--ghost:light-dark(#b4cbe3,#38587a);
+--fd:Comfortaa;--ft:Commissioner}
+.big,h1,h2,#talk{font-weight:700}.fb.b{background:#0c2340}.fb .pri{color:#0c2340}.days i.on{color:#0c2340}

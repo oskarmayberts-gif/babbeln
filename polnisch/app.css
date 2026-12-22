@@ -1,12 +1,13 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#1f1013);--ink:light-dark(#2b1015,#fff3ee);--soft:light-dark(#74545a,#cfaeb0);
 --line:light-dark(#ead9d9,#4b2b31);--red:light-dark(#d3203b,#b3182f);--deep:light-dark(#a81229,#8b1023);
+--foot:#a81229;--footdeep:#7f0c1e;--fd:Grandstander;--ft:Figtree;
 --good:light-dark(#0b7a45,#0b7a45);--card:light-dark(#fff,#2d191d);--hint:light-dark(#fff0c2,#4a3410);--ghost:light-dark(#dcb9bb,#6b434b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-h1,h2,.big{font-family:Grandstander,Figtree,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 var(--ft),system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+h1,h2,.big{font-family:var(--fd),var(--ft),system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
 p{margin:0}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;padding:0;user-select:none;-webkit-user-select:none}
@@ -24,7 +25,7 @@ svg.cut{display:block;width:100%;height:100%;overflow:visible}
 .home{height:100%;min-height:600px;display:flex;flex-direction:column}
 .home .top{flex:1;display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 20px 14px}
 .days{display:flex;gap:clamp(2px,1.2vw,5px);flex:none}.home .row>b{line-height:1.15}
-.days i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font:600 13px/22px Figtree,sans-serif;text-align:center;color:var(--soft)}
+.days i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font:600 13px/22px var(--ft),sans-serif;text-align:center;color:var(--soft)}
 .days i.on{background:#ffc21a;border-color:#ffc21a;color:#2b1015}.days i.now{border-color:var(--ink)}
 .disc{flex:1;min-height:150px;margin:12px 0;position:relative}
 .disc button{position:absolute;inset:0;width:100%}
@@ -32,8 +33,8 @@ svg.cut{display:block;width:100%;height:100%;overflow:visible}
 .home .top>p{text-align:center;margin-top:4px}
 .foot{background:var(--red);color:#fff;padding:24px 20px max(20px,env(safe-area-inset-bottom))}
 .foot>div{max-width:520px;margin:0 auto;display:grid;gap:12px}
-.foot .pri{background:#fff;color:#a81229;box-shadow:0 5px 0 #7f0c1e;font:800 25px/1 Grandstander,Figtree,sans-serif;min-height:70px}
-.foot .pri small{display:block;font:600 14px/1.3 Figtree,sans-serif;margin-top:4px}
+.foot .pri{background:#fff;color:var(--foot);box-shadow:0 5px 0 var(--footdeep);font:800 25px/1 var(--fd),var(--ft),sans-serif;min-height:70px}
+.foot .pri small{display:block;font:600 14px/1.3 var(--ft),sans-serif;margin-top:4px}
 .foot .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .foot .sec{border-color:#ffffff8c}
 .foot :focus-visible{outline-color:#ffc21a}
@@ -97,7 +98,7 @@ textarea{width:100%;min-height:76px;border:2px solid var(--line);border-radius:1
 @keyframes rise{from{transform:translateY(100%)}}
 .yard{position:sticky;top:0;z-index:1;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;border-bottom:3px solid var(--line);margin-top:8px}
 .talk{align-self:center;display:grid;gap:10px}
-#talk{font:700 20px/1.2 Grandstander,Figtree,sans-serif;text-wrap:balance}
+#talk{font:700 20px/1.2 var(--fd),var(--ft),sans-serif;text-wrap:balance}
 .steps{display:flex;gap:5px}.steps i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ghost)}.steps i.on{background:#ffc21a;border-color:#ffc21a}
 #pet{width:clamp(110px,22vh,190px)}#pet svg{margin-bottom:-6px}
 svg.fig{display:block;width:100%;height:auto;overflow:visible}
@@ -116,3 +117,5 @@ svg.fig{display:block;width:100%;height:auto;overflow:visible}
 .install{position:fixed;inset:0;z-index:9;background:var(--bg);overflow:auto;display:grid;place-items:center;padding:24px max(24px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom))}
 .install>div{max-width:420px;display:grid;gap:18px;text-align:center;justify-items:center}.install img{border-radius:24px;box-shadow:0 4px 0 var(--line)}
 .install h1{font-size:34px}.install ol{text-align:left;margin:0;padding-left:26px;display:grid;gap:12px;font-size:18px}.install p{font-size:15px}
+
+.lat{display:block;font:400 15px/1.3 var(--ft),system-ui,sans-serif;opacity:.72}.q .lat{font-size:18px}

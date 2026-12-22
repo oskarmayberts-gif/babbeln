@@ -1,6 +1,6 @@
-// Scherenschnitte im Stil von Łowicz: je Thema 12 Papierlagen, eine pro gelerntem Wort.
+// Rosetten (Scherenschnitt oder Teller): je Thema 12 Papierlagen, eine pro gelerntem Wort.
 // Ab dem 13. Wort bekommt je Wort eine Lage weiße und goldene Verzierung.
-const INKS = ["#d3203b", "#0e8a4f", "#ffc21a", "#ef3e8c", "#1c62c4", "#f47a1f", "#6d2c91"];
+const INKS = L.inks;
 const SHAPES = { // zeigen nach oben, Fuß bei 0,0, Höhe 1
   drop: "M0 0C-.55-.35-.4-.85 0-1C.4-.85.55-.35 0 0Z",
   heart: "M0 0C-.3-.3-.62-.55-.5-.82C-.4-1.05-.08-1.02 0-.78C.08-1.02.4-1.05.5-.82C.62-.55.3-.3 0 0Z",

@@ -1,5 +1,6 @@
-// Legt die ganze App auf dem Handy ab. Neue Version = neuer Name, dann wird alles frisch geladen.
-const CACHE = "babbeln-pl-05bb9d3f4c";
+// Von werkzeug/bauen.py erzeugt. Legt die ganze App auf dem Handy ab.
+// Neue Version = neuer Name, dann wird alles frisch geladen.
+const PREFIX = "babbeln-pl-", CACHE = PREFIX + "fe02a0b1d1";
 const FILES = [
  "./",
  "app.css",
@@ -22,6 +23,7 @@ const FILES = [
  "audio/zeit.mp3",
  "audio/zuhause.mp3",
  "data.js",
+ "farben.css",
  "figur.js",
  "fonts.css",
  "fonts/figtree-latin-400-normal.woff2",
@@ -39,10 +41,11 @@ const FILES = [
  "icon-192.png",
  "icon-512.png",
  "manifest.webmanifest",
- "paper.js"
+ "paper.js",
+ "sprache.js"
 ];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("babbeln-pl-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(caches.open(CACHE).then(c => e.request.mode === "navigate" ? c.match("./") : c.match(e.request)).then(r => r || fetch(e.request)));
