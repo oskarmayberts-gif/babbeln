@@ -20,7 +20,8 @@ let S = fresh(), canSave = true;
 const clean = o => { // nur bekannte Felder und Zahlen übernehmen
   const f = fresh(); if (!o || typeof o !== "object") return f;
   for (const k of ["streak", "last", "joker", "rounds", "clean", "combo", "blitz", "topic", "fig", "kings", "lat"]) if (Number.isFinite(o[k])) f[k] = Math.max(0, Math.floor(o[k]));
-  if (f.topic >= TOPICS.length) f.topic = 0;
+  // Aktuelles Thema über den Namen merken; ältere Stände kennen nur die Nummer (= art)
+  const at = TOPICS.findIndex((t, i) => o.tk ? t.key === o.tk : (t.art ?? i) === f.topic); f.topic = Math.max(0, at);
   f.fig = Math.min(7, f.fig);
   if (Array.isArray(o.days)) f.days = o.days.filter(Number.isFinite).slice(-14);
   if (Array.isArray(o.ms)) f.ms = o.ms.filter(x => typeof x === "string").slice(0, 50);
@@ -28,7 +29,7 @@ const clean = o => { // nur bekannte Felder und Zahlen übernehmen
   return f;
 };
 try { S = clean(JSON.parse(localStorage.getItem(KEY))); } catch {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch { canSave = false; } };
+const save = () => { S.tk = TOPICS[S.topic].key; try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch { canSave = false; } };
 const learned = ti => ofTopic(ti).filter(x => S.w[x.id]?.[2]).length;
 const total = () => ITEMS.filter(x => S.w[x.id]?.[2]).length;
 const GAP = [0, 0, 1, 3, 7, 21, 45];
