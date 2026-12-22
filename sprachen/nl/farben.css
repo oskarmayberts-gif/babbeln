@@ -1,0 +1,5 @@
+/* Holländisch: Oranje, Delfter Blau, Tulpenrosa */
+:root{--bg:light-dark(#fff,#1d120a);--ink:light-dark(#2a1608,#fff5ec);--soft:light-dark(#735a49,#d3b8a5);--line:light-dark(#ecdfd5,#4b3322);
+--red:light-dark(#c2410c,#b03a0a);--deep:light-dark(#8f2f08,#7a2806);--foot:#9a3209;--footdeep:#6e2305;--card:light-dark(#fff,#2d1d12);--hint:light-dark(#dfeafa,#1f3352);--ghost:light-dark(#dfc6b5,#6b4a34);
+--fd:Baloo;--ft:Figtree}
+.big,h1,h2,#talk{font-weight:700}.fb.b{background:#2a1608}.fb .pri{color:#2a1608}.days i.on{color:#2a1608}
