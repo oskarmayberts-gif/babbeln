@@ -1,6 +1,6 @@
 // Von werkzeug/bauen.py erzeugt. Legt die ganze App auf dem Handy ab.
 // Neue Version = neuer Name, dann wird alles frisch geladen.
-const PREFIX = "babbeln-el-", CACHE = PREFIX + "cba3a9b9bb";
+const PREFIX = "babbeln-el-", CACHE = PREFIX + "b82dd07f18";
 const FILES = [
  "./",
  "app.css",

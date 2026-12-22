@@ -1,5 +1,12 @@
 // Nur in der Handy-Version: Offline-Betrieb und Hinweis zum Installieren.
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) {
+  // Neue Version: beim Öffnen und Zurückkehren suchen, laden und auf der Startseite sofort zeigen (nie mitten in einer Runde)
+  const sw = navigator.serviceWorker, had = !!sw.controller; let neu = false;
+  const swap = () => { if (neu && document.querySelector(".home")) { neu = false; location.reload(); } };
+  sw.addEventListener("controllerchange", () => { neu = had; swap(); });
+  sw.register("sw.js").then(r => document.addEventListener("visibilitychange", () => { if (!document.hidden) { r.update().catch(() => {}); swap(); } })).catch(() => {});
+  document.addEventListener("click", () => setTimeout(swap, 0));
+}
 navigator.storage?.persist?.().catch(() => {});
 if (/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone) {
   const d = document.createElement("div"); d.className = "install"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "App installieren");
