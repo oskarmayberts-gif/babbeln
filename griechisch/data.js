@@ -1,6 +1,7 @@
 // Wortschatz. Format je Eintrag: "griechisch|deutsch|Hinweis (optional)|gesprochener Text (optional)".
 // Neue Einträge nur hinten anhängen: der Lernstand hängt an Thema (key) + Position.
 // art bestimmt das Muster des Tellers und bleibt je Thema gleich, auch wenn sich die Reihenfolge ändert.
+// Weitere Felder je Eintrag: |gesprochener Text|andere richtige Wortstellungen, mit / getrennt. satz: true = Kapitel aus ganzen Sätzen.
 const TOPICS = [
   { key: "abc", art: 0, abc: true, name: "Das Alphabet", can: "Du kennst alle 24 griechischen Buchstaben.", words: [
     "Α α|Alpha · a|Wie in „Affe“.|άλφα", "Β β|Beta · w|Griechen sagen „Wita“. Es klingt wie „w“, nie wie „b“.|βήτα", "Γ γ|Gamma · weiches g oder j|Vor e und i klingt es wie „j“, sonst wie ein weich gehauchtes „g“.|γάμμα", "Δ δ|Delta · th wie in „this“|Die Zunge berührt leicht die Zähne.|δέλτα",
@@ -41,6 +42,20 @@ const TOPICS = [
     "Ήταν πεντανόστιμο!|Es war köstlich!", "Μου άρεσε πολύ.|Es hat mir sehr geschmeckt.", "Χόρτασα.|Ich bin satt.", "Μπορώ να πληρώσω;|Kann ich zahlen?", "Όλα μαζί, παρακαλώ.|Alles zusammen, bitte.", "Πληρώνουμε χωριστά.|Wir zahlen getrennt.", "Παίρνετε κάρτα;|Nehmen Sie Karte?", "Πληρώνω μετρητά.|Ich zahle bar.",
     "Κρατήστε τα ρέστα.|Stimmt so.|Wörtlich „Behalten Sie das Wechselgeld“.", "Κερνάω εγώ!|Ich gebe einen aus!", "λογαριασμός|Rechnung", "απόδειξη|Quittung", "φιλοδώρημα|Trinkgeld", "κέρασμα|Gratis-Gruß vom Wirt|Oft Obst, Süßes oder ein Schnaps nach dem Essen.", "Συγχαρητήρια στον μάγειρα!|Kompliment an den Koch!", "Άλλον έναν γύρο!|Noch eine Runde!",
     "Λείπει ένα πιρούνι.|Es fehlt eine Gabel.", "Αυτό είναι κρύο.|Das ist kalt.", "Αυτό δεν το παρήγγειλα.|Das habe ich nicht bestellt.", "Νομίζω ότι υπάρχει ένα λάθος.|Ich glaube, da ist ein Fehler.", "Μπορώ να το πάρω πακέτο;|Kann ich das einpacken lassen?", "Τι ώρα κλείνετε;|Wann schließen Sie?", "Ευχαριστούμε για όλα.|Danke für alles.", "Θα ξανάρθουμε!|Wir kommen wieder!"] },
+  { key: "feiern", art: 22, name: "Feiern gehen", can: "Du kannst ausgehen, tanzen und nach dem besten Lokal fragen.", words: [
+    "γλέντι|Fest|Mit Essen, Musik und viel Tanz.", "μπαρ|Bar", "χορός|Tanz", "μπουζούκια|Lokal mit griechischer Livemusik|Benannt nach dem Instrument Bouzouki.",
+    "ποτό|Drink", "σφηνάκι|Shot|Wörtlich „kleiner Keil“.", "συναυλία|Konzert", "ουρά|Warteschlange|Heißt auch „Schwanz“ bei Tieren.",
+    "ξενύχτι|durchgemachte Nacht", "παρέα|Freundesrunde", "τραγούδι|Lied", "Βγαίνουμε απόψε;|Gehen wir heute Abend aus?",
+    "Πάμε για ποτό;|Gehen wir was trinken?", "Χορεύεις μαζί μου;|Tanzt du mit mir?", "Πάμε να χορέψουμε!|Lass uns tanzen!", "Τι θα πιεις;|Was möchtest du trinken?",
+    "Άσπρο πάτο!|Auf ex!|Wörtlich „weißer Boden“.", "Τι ωραίο τραγούδι!|Was für ein schönes Lied!", "Πόσο κάνει η είσοδος;|Was kostet der Eintritt?", "Πού είναι το καλύτερο μπαρ;|Wo ist die beste Bar?",
+    "Δεν πίνω αλκοόλ.|Ich trinke keinen Alkohol.", "Περνάω τέλεια!|Ich amüsiere mich super!", "Παίρνουμε ταξί;|Nehmen wir ein Taxi?", "Πάμε σπίτι;|Gehen wir nach Hause?"] },
+  { key: "jugend", art: 23, name: "Jugendsprache", can: "Du verstehst, was junge Leute in Griechenland schreiben und sagen.", words: [
+    "Τι φάση;|Was geht ab?", "Τι λέει;|Alles fit?|Wörtlich „Was sagt es?“", "Έλα ρε!|Ach komm!|„ρε“ sagt man nur unter Freunden, bei Fremden klingt es unhöflich.", "φίλε|Alter|Lockere Anrede, wörtlich „Freund“.",
+    "μπρο|Bro", "κολλητός|bester Kumpel|Wörtlich „angeklebt“.", "άραγμα|gemütliches Abhängen|Kommt vom Ankern der Schiffe.", "Χαλαρά.|Ganz entspannt.",
+    "φοβερό|mega|Wörtlich „furchtbar“, aber als Lob gemeint.", "τρελό|krass|Wörtlich „verrückt“.", "Τα σπάει!|Das rockt!|Wörtlich „Es zerschlägt sie“.", "Έγινε!|Geht klar!",
+    "κριντζ|zum Fremdschämen|Vom englischen „cringe“.", "φλεξάρω|ich gebe an|Vom englischen „flex“.", "σκρολάρω|ich scrolle", "μπιφάρω|ich ziehe über jemanden her|Vom englischen „beef“.",
+    "γκαφρά|Kohle|„φράγκα“ mit vertauschten Silben, lockeres Wort für Geld.", "τέπο|nie im Leben|„ποτέ“ mit vertauschten Silben.", "φασαίος|Szenetyp", "ξενέρωτος|Spaßbremse",
+    "Πλάκα κάνεις;|Machst du Witze?", "Σοβαρά;|Echt jetzt?", "Δεν παίζει!|Keine Chance!|Wörtlich „Es spielt nicht“.", "Δεν την παλεύω.|Ich packe das nicht mehr."] },
   { key: "strand", art: 5, name: "Strand und Urlaub", can: "Du kommst am Strand und im Urlaub gut zurecht.", words: [
     "θάλασσα|Meer", "παραλία|Strand", "ήλιος|Sonne", "άμμος|Sand", "νησί|Insel", "κύμα|Welle", "διακοπές|Urlaub", "Πάμε για μπάνιο!|Gehen wir baden!",
     "πετσέτα|Handtuch", "μαγιό|Badeanzug", "αντηλιακό|Sonnencreme", "ομπρέλα|Sonnenschirm|Heißt auch Regenschirm.", "ξαπλώστρα|Liege", "καπέλο|Hut", "γυαλιά ηλίου|Sonnenbrille", "πισίνα|Pool",
@@ -81,6 +96,13 @@ const TOPICS = [
     "αριστερά|links", "δεξιά|rechts", "ευθεία|geradeaus", "δρόμος|Straße", "λεωφορείο|Bus", "τρένο|Zug", "σταθμός|Bahnhof", "αεροδρόμιο|Flughafen",
     "εισιτήριο|Fahrkarte", "Πού είναι η τουαλέτα;|Wo ist die Toilette?", "Είναι μακριά;|Ist das weit?", "Ψάχνω ένα ξενοδοχείο.|Ich suche ein Hotel.", "αυτοκίνητο|Auto", "ποδήλατο|Fahrrad", "μηχανάκι|Moped", "αεροπλάνο|Flugzeug",
     "στάση|Haltestelle", "πόλη|Stadt", "χωριό|Dorf", "βουνό|Berg", "είσοδος|Eingang", "έξοδος|Ausgang", "Χάθηκα.|Ich habe mich verlaufen.", "Τι ώρα φεύγει το πλοίο;|Wann fährt das Schiff ab?"] },
+  { key: "architektur", art: 24, name: "Architektur", can: "Du kannst über Tempel, Häuser und Baustoffe sprechen.", words: [
+    "αρχιτεκτονική|Architektur", "κτίριο|Gebäude", "πολυκατοικία|Mehrfamilienhaus|Prägt mit seinen vielen Balkonen ganz Athen.", "ουρανοξύστης|Wolkenkratzer|Wörtlich „Himmelskratzer“.",
+    "ναός|Tempel", "κίονας|Säule", "Ακρόπολη|Akropolis|Wörtlich „Oberstadt“.", "Παρθενώνας|Parthenon",
+    "αρχαίο θέατρο|antikes Theater", "κάστρο|Burg", "εκκλησία|Kirche", "τρούλος|Kuppel",
+    "πύργος|Turm", "γέφυρα|Brücke", "πλατεία|Platz", "αυλή|Innenhof",
+    "στέγη|Dach", "όροφος|Stockwerk", "μάρμαρο|Marmor", "πέτρα|Stein",
+    "τσιμέντο|Zement", "Ποιος το σχεδίασε;|Wer hat das entworfen?", "Από ποιον αιώνα είναι;|Aus welchem Jahrhundert ist das?", "Μου αρέσει αυτό το κτίριο.|Mir gefällt dieses Gebäude."] },
   { key: "laden", art: 15, name: "Einkaufen", can: "Du kommst in jedem Laden durch.", words: [
     "μαγαζί|Laden", "ανοιχτό|geöffnet", "κλειστό|geschlossen", "λεφτά|Geld", "μετρητά|Bargeld", "τσάντα|Tasche", "φτηνό|billig", "ακριβό|teuer",
     "Απλώς κοιτάω.|Ich schaue nur.", "Θα το πάρω.|Ich nehme das.", "Είναι πολύ ακριβό.|Das ist zu teuer.", "Μπορώ να πληρώσω με κάρτα;|Kann ich mit Karte zahlen?", "τιμή|Preis", "ταμείο|Kasse", "φούρνος|Bäckerei|Heißt auch Backofen.", "φαρμακείο|Apotheke",
@@ -93,5 +115,12 @@ const TOPICS = [
     "μπλε|blau", "άσπρο|weiß", "κόκκινο|rot", "μαύρο|schwarz", "πράσινο|grün", "κίτρινο|gelb", "Κάνει ζέστη.|Es ist heiß.", "Κάνει κρύο.|Es ist kalt.",
     "Έχει ήλιο.|Die Sonne scheint.", "Βρέχει.|Es regnet.", "ουρανός|Himmel", "σύννεφο|Wolke", "ροζ|rosa", "γκρι|grau", "καφέ|braun|Wie „Kaffee“.", "μωβ|lila",
     "πορτοκαλί|orange", "βροχή|Regen", "χιόνι|Schnee", "αέρας|Wind", "καταιγίδα|Gewitter", "ομίχλη|Nebel", "Χιονίζει.|Es schneit.", "Τι καιρό κάνει;|Wie ist das Wetter?"] },
+  { key: "saetze", art: 25, satz: true, name: "Sätze bauen", can: "Du kannst eigene ganze Sätze bilden.", words: [
+    "Πού είναι το κλειδί μου;|Wo ist mein Schlüssel?|Das „mein“ steht hinten: το κλειδί μου.", "Περιμένω το λεωφορείο.|Ich warte auf den Bus.", "Ο αδελφός μου έχει έναν σκύλο.|Mein Bruder hat einen Hund.", "Η αδελφή μου πίνει τσάι.|Meine Schwester trinkt Tee.",
+    "Θέλω έναν καφέ με γάλα.|Ich will einen Kaffee mit Milch.", "Δεν έχω χρόνο σήμερα.|Ich habe heute keine Zeit.|||Σήμερα δεν έχω χρόνο/Δεν έχω σήμερα χρόνο", "Πάω τώρα στο μαγαζί.|Ich gehe jetzt in den Laden.|||Τώρα πάω στο μαγαζί/Πάω στο μαγαζί τώρα", "Πρέπει να δουλέψω αύριο.|Ich muss morgen arbeiten.|Nach „πρέπει να“ ändert sich das Verb: „δουλεύω“ wird zu „δουλέψω“.||Αύριο πρέπει να δουλέψω",
+    "Τι κάνεις το Σαββατοκύριακο;|Was machst du am Wochenende?|||Το Σαββατοκύριακο τι κάνεις", "Μου αρέσει ο καφές χωρίς ζάχαρη.|Ich mag Kaffee ohne Zucker.", "Μένω σε ένα μικρό διαμέρισμα.|Ich wohne in einer kleinen Wohnung.", "Χθες ήμουν στο σπίτι.|Gestern war ich zu Hause.|||Ήμουν χθες στο σπίτι/Ήμουν στο σπίτι χθες",
+    "Η οικογένειά σου είναι πολύ καλή.|Deine Familie ist sehr nett.|||Είναι πολύ καλή η οικογένειά σου", "Θέλεις να πάμε σινεμά;|Willst du mit mir ins Kino gehen?|Wörtlich „Willst du, dass wir ins Kino gehen?“", "Ψάχνω ένα δώρο για τη μαμά μου.|Ich suche ein Geschenk für meine Mama.|||Ψάχνω για τη μαμά μου ένα δώρο", "Το Σάββατο πάμε στη θάλασσα.|Am Samstag fahren wir ans Meer.|||Πάμε στη θάλασσα το Σάββατο/Πάμε το Σάββατο στη θάλασσα",
+    "Αγόρασα ψωμί, τυρί και ντομάτες.|Ich habe Brot, Käse und Tomaten gekauft.", "Νομίζω ότι έχεις δίκιο.|Ich glaube, dass du recht hast.", "Δεν ξέρω πού είναι ο σταθμός.|Ich weiß nicht, wo der Bahnhof ist.", "Χαίρομαι που είσαι εδώ.|Ich freue mich, dass du hier bist.",
+    "Μπορείς να μιλάς πιο αργά;|Kannst du langsamer sprechen?", "Είμαι κουρασμένη, γιατί δουλεύω πολύ.|Ich bin müde, weil ich viel arbeite.|„γιατί“ heißt „weil“ und auch „warum“.||Είμαι κουρασμένη γιατί πολύ δουλεύω", "Αν έχεις χρόνο, πάρε με τηλέφωνο.|Wenn du Zeit hast, ruf mich an.|||Πάρε με τηλέφωνο αν έχεις χρόνο", "Θα ήθελα να μιλάω καλύτερα ελληνικά.|Ich würde gern besser Griechisch sprechen.|||Θα ήθελα να μιλάω ελληνικά καλύτερα"] },
 ];
 if (typeof module !== "undefined") module.exports = TOPICS;

@@ -7,7 +7,7 @@ const num = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 /* ---------- Wörter ---------- */
 const LEN = TOPICS[0].words.length; // 24 je Thema: 12 Lagen Papier, danach 12 Verzierungen
-const ITEMS = TOPICS.flatMap((t, ti) => t.words.map((w, i) => { const [pl, de, hint] = w.split("|"); return { id: t.key + i, ti, i, pl, de, hint, abc: !!t.abc, read: !!t.read, phrase: / /.test(pl) || /[.!?;]$/.test(pl) }; }));
+const ITEMS = TOPICS.flatMap((t, ti) => t.words.map((w, i) => { const [pl, de, hint, , alt] = w.split("|"); return { id: t.key + i, ti, i, pl, de, hint, alt: alt ? alt.split("/") : [], satz: !!t.satz, abc: !!t.abc, read: !!t.read, phrase: / /.test(pl) || /[.!?;]$/.test(pl) }; }));
 const byId = Object.fromEntries(ITEMS.map(x => [x.id, x]));
 const ofTopic = ti => ITEMS.filter(x => x.ti === ti);
 const SOUNDS = L.sounds;
@@ -87,7 +87,7 @@ function home() {
   show(`<div class="home"><div class="top"><div class="row"><b>${st ? num(st, "Tag", "Tage") + " in Folge" : S.rounds ? "Schön, dass du da bist" : L.hi}</b>
     <div class="days" role="img" aria-label="Geübt diese Woche: ${S.days.filter(d => d >= mon).length} Tage">${[..."MDMDFSS"].map((d, i) => `<i class="${S.days.includes(mon + i) ? "on" : ""} ${mon + i === td ? "now" : ""}">${d}</i>`).join("")}</div></div>
     <div class="disc"><button id="open" aria-label="Wörter im Thema ${T.name} ansehen">${paper(t, n)}</button><div class="pet">${figure(S.fig)}</div></div>
-    <h1>${T.name}</h1><p class="soft">${n === LEN ? `Alle ${LEN} Wörter gelernt` : n >= 12 ? `${n} von ${LEN} Wörtern, jetzt wird verziert` : n ? `${n} von ${LEN} Wörtern gelernt` : L.empty}</p></div>
+    <h1>${T.name}</h1><p class="soft">${n === LEN ? `Alle ${LEN} ${T.satz ? "Sätze" : "Wörter"} gelernt` : n >= 12 ? `${n} von ${LEN} ${T.satz ? "Sätzen" : "Wörtern"}, jetzt wird verziert` : n ? `${n} von ${LEN} ${T.satz ? "Sätzen" : "Wörtern"} gelernt` : L.empty}</p></div>
     <div class="foot"><div><button class="pri" id="go">${n === LEN && !due ? "Auffrischen" : "Runde starten"}<small>etwa 90 Sekunden${due ? `, ${num(due, "Wort", "Wörter")} zum Auffrischen` : ""}</small></button>
     <div class="two"><button class="sec" id="blitz">Blitzrunde</button><button class="sec" id="all">Alle Themen</button></div></div></div></div>`);
   app.style.height = "100%"; load(t);
@@ -97,7 +97,7 @@ function home() {
 const top = (label = "Zurück") => `<div class="row"><button class="txt" id="back">${label}</button></div>`;
 function topics() {
   show(`<div class="scr">${top()}<h1>Alle Themen</h1><p class="soft">${total()} von ${ITEMS.length} Wörtern gelernt. Fang an, wo du Lust hast.</p>
-    <div class="list">${TOPICS.map((t, i) => `<button data-t="${i}"><span class="p">${paper(i, learned(i))}</span><span>${t.name}<br><small>${learned(i)} von ${LEN}</small></span></button>`).join("")}</div>
+    <div class="list">${TOPICS.map((t, i) => `<button data-t="${i}"><span class="p">${paper(i, learned(i))}</span><span>${t.name}<br><small>${learned(i)} von ${LEN}${t.satz ? ", wenn du dich sicher fühlst" : ""}</small></span></button>`).join("")}</div>
     ${L.lat ? `<button class="sec" id="lat">Lautschrift ${S.lat ? "ausblenden" : "einblenden"}</button>` : ""}
     <h2>Meilensteine</h2><div class="ms">${MS.map(m => { const v = S.ms.includes(m[0]) ? m[3] : Math.min(m[2](), m[3]); return `<div><div class="row"><b>${m[1]}</b><small>${v === m[3] ? "geschafft" : `${v} von ${m[3]}`}</small></div><div class="bar"><b style="width:${v / m[3] * 100}%"></b></div></div>`; }).join("")}</div>
     <h2>Fortschritt sichern</h2><div class="box"><p>Dein Fortschritt liegt nur auf diesem Handy. Kopiere dir ab und zu den Sicherungscode, zum Beispiel in deine Notizen.</p>
@@ -126,9 +126,11 @@ function others(x, n, f) { // falsche Antworten: gleiche Art, möglichst aus dem
   return [...pick(ofTopic(x.ti)), ...pick(ITEMS)].slice(0, n);
 }
 const wordsOf = s => s.replace(/[.,!?;]/g, "").split(" ");
+const tilesOf = s => wordsOf(s).map(w => w.toLowerCase());
 const lettersOf = x => [...x.pl.replace(/[.,!?;]/g, "").toLowerCase()];
 function kind(x) { // aktives Legen kommt am häufigsten dran
   if (x.abc) return ["ear", "de", "pl"][Math.random() * 3 | 0];
+  if (x.satz) return ["build", "build", "hear"][Math.random() * 3 | 0]; // ganze Sätze immer selbst bauen
   const k = ["ear", "de"]; if (wordsOf(x.pl).length > 1) k.push("build", "build"); else if (lettersOf(x).length <= L.spellMax) k.push("spell", "spell");
   return k[Math.random() * k.length | 0];
 }
@@ -164,7 +166,7 @@ async function round(t) {
     done++;
     if (s.k === "pairs") { if (r) grow(); chime([523, 659, 784]); await wait(r ? 1300 : 500); if (!alive()) return; continue; }
     let isNew = false;
-    if (s.guess && !r) { S.w[s.x.id] = [0, today(), 0]; save(); $("#talk").textContent = "Neues Wort, kostet nichts."; } // Raten darf schiefgehen
+    if (s.guess && !r) { S.w[s.x.id] = [0, today(), 0]; save(); $("#talk").textContent = `${s.x.satz ? "Neuer Satz" : "Neues Wort"}, kostet nichts.`; } // Raten darf schiefgehen
     else {
       asked++; isNew = mark(s.x, r); if (isNew) gained.add(s.x);
       if (r) { combo++; S.combo = Math.max(S.combo, combo); chime(S.fig === 6 ? [523, 659, 784, 1047, 1319] : [659, 880]); grow(); }
@@ -184,7 +186,7 @@ function feedback(stage, s, ok, combo, isNew) {
     f.innerHTML = ok ? `<div class="big">${praise}</div><p>${isNew ? learned(x.ti) > 12 ? `Neue Verzierung für deinen ${L.cut}.` : `Neue ${L.layer} für deinen ${L.cut}.` : `<span ${P}>${x.pl}</span> heißt „${x.de}“.`}</p>${lat(x, true)}${T}`
       : `<div class="row"><div><p>${s.guess ? "Neu für dich:" : "Fast. Richtig ist:"}</p><div class="big" ${P}>${x.pl}</div>${lat(x, true)}<p>${x.de}</p></div>${sayBtn(x, "s")}</div>${T}<button class="pri">Weiter</button>`;
     stage.append(f);
-    if (s.k !== "ear" || !ok) say(x);
+    if (!["ear", "hear"].includes(s.k) || !ok) say(x);
     let ended = 0; const end = () => { if (!ended++) res(); };
     if (ok) { f.addEventListener("click", end); setTimeout(end, tip ? 3200 : x.phrase ? 2300 : 1700); } else $(".pri", f).addEventListener("click", end);
   });
@@ -196,21 +198,23 @@ const choose = (stage, x, f, head) => new Promise(res => {
   const bs = $$(".opt", stage);
   bs.forEach((b, i) => b.addEventListener("click", () => { bs.forEach(c => c.disabled = true); bs[o.indexOf(x)].classList.add("yes"); if (o[i] !== x) b.classList.add("no", "shake"); setTimeout(() => res(o[i] === x), 250); }));
 });
-const lay = (st, x, want, extra, head) => new Promise(res => { // Wörter oder Buchstaben der Reihe nach legen
+const lay = (st, x, want, extra, head, ear) => new Promise(res => { // Wörter oder Buchstaben der Reihe nach legen
   const tiles = shuffle([...want, ...extra]), got = []; let over = false;
-  st.innerHTML = `<div class="q"><p class="soft">${head}</p><div class="${cls(x.de)}">${x.de}</div><div class="tiles line" id="line"></div></div><div class="tiles" id="pool"></div>`;
+  st.innerHTML = `<div class="q"><p class="soft">${head}</p>${ear ? sayBtn(x) : `<div class="${cls(x.de)}">${x.de}</div>`}<div class="tiles line" id="line"></div></div><div class="tiles" id="pool"></div>`;
   const draw = () => {
     $("#line", st).innerHTML = got.map((g, i) => `<button class="opt" ${P} data-g="${i}">${tiles[g]}</button>`).join("");
     $("#pool", st).innerHTML = tiles.map((w, i) => `<button class="opt ${got.includes(i) ? "off" : ""}" ${P} data-p="${i}" ${got.includes(i) ? "disabled" : ""}>${w}</button>`).join("");
     $$("[data-g]", st).forEach(b => b.onclick = () => { if (over) return; got.splice(+b.dataset.g, 1); draw(); });
-    $$("[data-p]", st).forEach(b => b.onclick = () => { if (over) return; got.push(+b.dataset.p); draw(); if (got.length === want.length) { over = true; const ok = got.every((g, i) => tiles[g] === want[i]); $$("#line .opt", st).forEach(c => c.classList.add(ok ? "yes" : "no")); setTimeout(() => res(ok), 300); } });
+    $$("[data-p]", st).forEach(b => b.onclick = () => { if (over) return; got.push(+b.dataset.p); draw(); if (got.length === want.length) { over = true; const ok = [want, ...(ear ? [] : x.alt.map(tilesOf))].some(o => got.every((g, i) => tiles[g] === o[i])); $$("#line .opt", st).forEach(c => c.classList.add(ok ? "yes" : "no")); setTimeout(() => res(ok), 300); } });
   }; draw();
 });
+const spare = x => { const want = tilesOf(x.pl); return [...new Set(shuffle(others(x, 6, "pl").flatMap(y => tilesOf(y.pl))))].filter(w => !want.includes(w)).slice(0, 2); }; // zwei falsche Wörter dazu
 const STEP = {
-  pl: (st, { x, guess }) => { say(x); return choose(st, x, "de", `<p class="soft">${guess ? x.abc ? "Neuer Buchstabe. Welcher ist das?" : "Neues Wort. Was könnte es heißen?" : x.abc ? "Welcher Buchstabe ist das?" : "Was heißt das?"}</p>${sayBtn(x, "s")}<div class="${cls(x.pl)}" ${P}>${x.pl}</div>${lat(x)}`); },
+  pl: (st, { x, guess }) => { say(x); return choose(st, x, "de", `<p class="soft">${guess ? x.abc ? "Neuer Buchstabe. Welcher ist das?" : x.satz ? "Neuer Satz. Was könnte er heißen?" : "Neues Wort. Was könnte es heißen?" : x.abc ? "Welcher Buchstabe ist das?" : "Was heißt das?"}</p>${sayBtn(x, "s")}<div class="${cls(x.pl)}" ${P}>${x.pl}</div>${lat(x)}`); },
   ear: (st, { x }) => { say(x); return choose(st, x, x.abc ? "pl" : "de", `<p class="soft">${x.abc ? "Hör zu. Welcher Buchstabe ist das?" : "Hör zu. Was heißt das?"}</p>${sayBtn(x)}`); },
   de: (st, { x }) => choose(st, x, "pl", `<p class="soft">${x.abc ? "Wie sieht dieser Buchstabe aus?" : `Wie sagt man das auf ${L.name}?`}</p><div class="${cls(x.de)}">${x.de}</div>`),
-  build: (st, { x }) => { const want = wordsOf(x.pl).map(w => w.toLowerCase()); return lay(st, x, want, [...new Set(shuffle(others(x, 6, "pl").flatMap(y => wordsOf(y.pl.toLowerCase()))))].filter(w => !want.includes(w)).slice(0, 2), `Bau es auf ${L.name}`); },
+  build: (st, { x }) => lay(st, x, tilesOf(x.pl), spare(x), `Bau es auf ${L.name}`),
+  hear: (st, { x }) => { say(x); return lay(st, x, tilesOf(x.pl), spare(x), "Hör zu und bau den Satz nach", true); },
   spell: (st, { x }) => { const want = lettersOf(x); return lay(st, x, want, shuffle([...L.extra].filter(c => !want.includes(c))).slice(0, 2), `Leg das Wort auf ${L.name}`); },
   pairs: (st, { xs }) => new Promise(res => {
     const L = shuffle(xs), R = shuffle(xs); let sel = null, left = xs.length, slips = 0;

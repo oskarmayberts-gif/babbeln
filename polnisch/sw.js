@@ -1,21 +1,29 @@
 // Von werkzeug/bauen.py erzeugt. Legt die ganze App auf dem Handy ab.
 // Neue Version = neuer Name, dann wird alles frisch geladen.
-const PREFIX = "babbeln-pl-", CACHE = PREFIX + "a6091e5546";
+const PREFIX = "babbeln-pl-", CACHE = PREFIX + "eb7aae4b8e";
 const FILES = [
  "./",
  "app.css",
  "app.js",
+ "audio/architektur.mp3",
+ "audio/bestellen.mp3",
+ "audio/bezahlen.mp3",
  "audio/cafe.mp3",
  "audio/essen.mp3",
  "audio/familie.mp3",
  "audio/farben.mp3",
+ "audio/feiern.mp3",
  "audio/gefuehl.mp3",
  "audio/hallo.mp3",
  "audio/ichdu.mp3",
  "audio/index.js",
+ "audio/jugend.mp3",
+ "audio/karte.mp3",
  "audio/laden.mp3",
  "audio/liebe.mp3",
+ "audio/saetze.mp3",
  "audio/tage.mp3",
+ "audio/tisch.mp3",
  "audio/verben.mp3",
  "audio/weg.mp3",
  "audio/xmas.mp3",
