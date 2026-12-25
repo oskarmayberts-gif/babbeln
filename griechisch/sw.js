@@ -1,6 +1,6 @@
 // Von werkzeug/bauen.py erzeugt. Legt die App auf dem Handy ab.
 // Neue Version = neuer Name, dann wird alles frisch geladen.
-const PREFIX = "babbeln-el-", CACHE = PREFIX + "bef4d20c62", HEIM = new URL("./", location).pathname;
+const PREFIX = "babbeln-el-", CACHE = PREFIX + "4910e670f1", HEIM = new URL("./", location).pathname;
 const FILES = [
  "./",
  "manifest.webmanifest",
@@ -52,9 +52,11 @@ const FILES = [
  "../sprachen/nl/sprache.js",
  "../sprachen/nl/ton.js",
  "../sprachen/pl/data.js",
+ "../sprachen/pl/dialoge.js",
  "../sprachen/pl/farben.css",
  "../sprachen/pl/figur.js",
  "../sprachen/pl/figur.svg",
+ "../sprachen/pl/grammatik.js",
  "../sprachen/pl/sprache.js",
  "../sprachen/pl/ton.js"
 ];

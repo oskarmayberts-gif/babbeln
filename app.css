@@ -130,3 +130,17 @@ svg.fig{display:block;width:100%;height:auto;overflow:visible}
 .w-pl{background:#f6c945}.w-pl{color:#2b1015!important}.w-el{background:#0b5cad}.w-nl{background:#c2410c}
 .wahl :focus-visible{outline-offset:-8px;outline-color:#fff}
 .foot .two{grid-template-columns:repeat(3,1fr);gap:8px}.foot .sec{padding:6px 4px;line-height:1.15}
+.foot .two.zwei{grid-template-columns:1fr 1fr}
+@media(max-height:690px){.foot>div{gap:8px}.disc{min-height:120px}}
+
+/* Grammatik und Gespräche */
+u{text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:#ffc21a}
+.satz{font-size:clamp(20px,6vw,25px);font-weight:600;line-height:1.5}
+.gap{display:inline-block;width:3.2em;height:1.1em;vertical-align:-.15em;border-bottom:4px solid #ffc21a}
+.chat{flex:1;display:grid;align-content:start;gap:12px;margin:14px 0}
+.blase{display:flex;align-items:center;gap:10px;max-width:92%;border:2px solid var(--line);border-radius:20px;padding:10px 14px 10px 10px;animation:pop2 .25s}
+.blase b{display:block}.blase span{font-size:15px;color:var(--soft)}.blase .txt{font-size:15px}
+.blase.ich{justify-self:end;background:var(--hint)}.blase .say.s{width:44px;height:44px;flex:none}
+@keyframes pop2{from{opacity:0;transform:translateY(12px)}}
+#wahl{display:grid;gap:10px}#wahl .q{padding:4px 0;flex:none}#wahl .q .big{font-size:24px}
+[hidden]{display:none!important}

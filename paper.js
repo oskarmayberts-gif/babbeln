@@ -9,8 +9,7 @@ const SHAPES = { // zeigen nach oben, Fuß bei 0,0, Höhe 1
   fan: "M0 0L-.42-.75A.14.14 0 0 1-.17-.86A.17.17 0 0 1 .17-.86A.14.14 0 0 1 .42-.75Z",
   round: "M0 0L-.3-.45A.36.36 0 1 1 .3-.45Z",
 };
-function paper(t, have, popFrom = 99) {
-  t = TOPICS[t].art ?? t;
+function paper(t, have, popFrom = 99) { // t = Nummer des Motivs (art)
   let seed = t * 7919 + 13;
   const rnd = n => (seed = (seed * 16807) % 2147483647) % n;
   const names = Object.keys(SHAPES), layers = [];

@@ -1,6 +1,6 @@
 // Läuft als Erstes: merkt sich die gewählte Sprache, lädt nur deren Dateien und zeigt sonst die Sprachauswahl.
 const SPRACHEN = {
-  pl: { name: "Polnisch", gruss: "Cześć!", key: "babbeln1", dunkel: "#1f1013" },
+  pl: { name: "Polnisch", gruss: "Cześć!", key: "babbeln1", dunkel: "#1f1013", mehr: ["grammatik.js", "dialoge.js"] },
   el: { name: "Griechisch", gruss: "Γεια σου!", key: "babbeln-gr1", dunkel: "#0c1a2b" },
   nl: { name: "Holländisch", gruss: "Hoi!", key: "babbeln-nl1", dunkel: "#1d120a" },
 };
@@ -25,5 +25,5 @@ if (WAHL) {
   const ort = `sprachen/${WAHL}/`;
   document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: ort + "farben.css" }));
   document.querySelector('meta[name=theme-color][media*=dark]').content = SPRACHEN[WAHL].dunkel;
-  for (const f of [ort + "sprache.js", ort + "data.js", ort + "ton.js", "paper.js", ort + "figur.js", "app.js"]) document.body.append(Object.assign(document.createElement("script"), { src: f, async: false }));
+  for (const f of [ort + "sprache.js", ort + "data.js", ...(SPRACHEN[WAHL].mehr || []).map(f => ort + f), ort + "ton.js", "paper.js", ort + "figur.js", "app.js"]) document.body.append(Object.assign(document.createElement("script"), { src: f, async: false }));
 } else sprachwahl();
